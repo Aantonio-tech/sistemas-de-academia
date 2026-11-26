@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitControl | Sistema de Academia</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span>FIT</span>CONTROL
+        </div>
+
+        <nav>
+            <a href="#inicio" class="menu-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#alunos" class="menu-item">
+                <span>♟</span> Alunos
+            </a>
+
+            <a href="#cadastro" class="menu-item">
+                <span>＋</span> Cadastrar aluno
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>FITCONTROL v1.0</p>
+            <span>Sistema de gerenciamento</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Academia</h2>
+                <p>Gerenciamento de alunos</p>
+            </div>
+
+            <div class="admin">
+                <div class="avatar">FC</div>
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gestor da academia</small>
+                </div>
+            </div>
+        </header>
+
+        <section id="inicio" class="welcome">
+            <div>
+                <span class="tag">PAINEL ADMINISTRATIVO</span>
+                <h1>Bem-vindo ao <span>FitControl</span></h1>
+                <p>Gerencie seus alunos e acompanhe sua academia em um só lugar.</p>
+            </div>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">♟</div>
+                <p>Total de alunos</p>
+                <h2 id="totalAlunos">0</h2>
+                <span>Alunos cadastrados</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <p>Alunos ativos</p>
+                <h2 id="alunosAtivos">0</h2>
+                <span>Com cadastro ativo</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">◷</div>
+                <p>Alunos inativos</p>
+                <h2 id="alunosInativos">0</h2>
+                <span>Com cadastro inativo</span>
+            </div>
+
+        </section>
+
+        <section id="cadastro" class="content-card">
+
+            <div class="section-title">
+                <div>
+                    <h2 id="tituloFormulario">Cadastrar aluno</h2>
+                    <p>Preencha os dados para registrar um novo aluno.</p>
+                </div>
+                <span class="orange-line"></span>
+            </div>
+
+            <form id="formAluno">
+
+                <input type="hidden" id="alunoId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nome">Nome completo *</label>
+                        <input type="text" id="nome" placeholder="Digite o nome completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpf">CPF *</label>
+                        <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" placeholder="exemplo@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="plano">Plano *</label>
+                        <select id="plano" required>
+                            <option value="">Selecione um plano</option>
+                            <option value="Mensal">Mensal</option>
+                            <option value="Trimestral">Trimestral</option>
+                            <option value="Semestral">Semestral</option>
+                            <option value="Anual">Anual</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status *</label>
+                        <select id="status" required>
+                            <option value="Ativo">Ativo</option>
+                            <option value="Inativo">Inativo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="btnSalvar">
+                        + Cadastrar aluno
+                    </button>
+
+                    <button type="button" class="btn-secondary" id="btnCancelar" hidden>
+                        Cancelar edição
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section id="alunos" class="content-card">
+
+            <div class="list-header">
+                <div>
+                    <h2>Alunos cadastrados</h2>
+                    <p>Consulte e gerencie os registros da academia.</p>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="pesquisa" placeholder="Pesquisar aluno...">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ALUNO</th>
+                            <th>CPF</th>
+                            <th>TELEFONE</th>
+                            <th>PLANO</th>
+                            <th>STATUS</th>
+                            <th>AÇÕES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaAlunos">
+                        <!-- Os alunos serão adicionados pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="mensagemVazia" class="empty-message">
+                Nenhum aluno cadastrado ainda.
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 FitControl - Sistema de Academia</p>
+            <span>Desenvolvido para fins acadêmicos.</span>
+        </footer>
+
+    </main>
+
+    <div id="notificacao" class="notificacao"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
